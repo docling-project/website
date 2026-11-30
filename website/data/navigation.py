@@ -50,6 +50,7 @@ FOOTER_COLUMNS: list[FooterColumn] = [
             NavItem("Supported formats", "/formats/"),
             NavItem("Use cases", "/use-cases/"),
             NavItem("Deployments", "/deployments/"),
+            NavItem("Benchmarks", "/benchmarks/"),
         ],
     ),
     FooterColumn(

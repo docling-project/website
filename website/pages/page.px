@@ -48,6 +48,7 @@ def Page(
     active: str = "",
     schema: dict | None = None,
     banner=None,
+    viewport: bool = False,
 ) -> JSX:
     page_title = title or DEFAULT_TITLE
     page_description = description or DEFAULT_DESCRIPTION
@@ -103,12 +104,12 @@ def Page(
                 <script type="module" src="/js/main.js"></script>
             </head>
 
-            <body>
+            <body class={"page--viewport" if viewport else None}>
                 <a class="skip-link" href="#main">Skip to content</a>
                 {banner if banner else <></>}
                 <Header active={active or path} />
                 <main id="main">{children}</main>
-                <Footer />
+                {None if viewport else <Footer />}
             </body>
         </html>
     )

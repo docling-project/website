@@ -14,6 +14,7 @@ def BenchmarksPage() -> JSX:
             description="Explore Docling's public benchmark results."
             path="/benchmarks/"
             active="/benchmarks/"
+            viewport={True}
         >
             <iframe
                 class="explorer-frame"

@@ -8,14 +8,31 @@
     border-bottom: 1px solid var(--border);
   }
 
-  /* Benchmark explorer: full width, fills the viewport below the sticky
-     48px header and its 1px border; the explorer scrolls inside. */
+  /* Embedded apps own scrolling so their sticky controls stay in view.
+     The viewport shell omits the footer and sizes around the actual header. */
+  .page--viewport {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .page--viewport > .header {
+    flex: none;
+  }
+
+  .page--viewport > main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
   .explorer-frame {
     display: block;
+    flex: 1;
+    min-height: 0;
     width: 100%;
-    height: calc(100dvh - 49px);
     border: 0;
-    border-bottom: 1px solid var(--border);
   }
 
   /* First content section sits directly below the page-header border — use

@@ -11,6 +11,7 @@ import { setupClipboard } from "./clipboard.js";
 import { setupExplorerEmbed } from "./explorer-embed.js";
 import { setupFilters } from "./filters.js";
 import { setupGithubStats } from "./github.js";
+import { setupGranitePreview } from "./granite-preview.js";
 import { setupHeroDemo } from "./hero-demo.js";
 import { setupNavigation } from "./navigation.js";
 import { setupTabs } from "./tabs.js";
@@ -21,6 +22,7 @@ function init() {
   setupExplorerEmbed();
   setupTabs();
   setupHeroDemo();
+  setupGranitePreview();
   setupFilters();
   setupGithubStats();
 

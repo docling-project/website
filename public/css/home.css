@@ -6,6 +6,7 @@
 
   .granite-release .hero-inner {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
     gap: 3rem;
   }
 
@@ -19,11 +20,26 @@
 
   .granite-release .hero-title {
     max-width: none;
-    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    margin-bottom: 0.875rem;
+    font-size: clamp(2rem, 3.5vw, 3.125rem);
+    line-height: 1.08;
   }
 
-  .granite-release .hero-accent {
+  .granite-title-line {
     display: block;
+    white-space: nowrap;
+  }
+
+  .granite-release-intro {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .granite-release-intro .hero-accent {
+    white-space: nowrap;
   }
 
   .granite-release .hero-subtitle--muted a {
@@ -177,14 +193,15 @@
 
     .granite-release .hero-inner {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "eyebrow" "title" "preview" "subtitle" "detail" "actions" "links" "install";
+      grid-template-areas: "eyebrow" "title" "intro" "preview" "subtitle" "detail" "actions" "links" "install";
       gap: 1.25rem;
       max-width: 660px;
     }
 
     .granite-release .hero-text { display: contents; }
     .granite-release .hero-eyebrow { grid-area: eyebrow; margin: 0; }
-    .granite-release .hero-title { grid-area: title; margin: 0; font-size: clamp(2.5rem, 7vw, 3.75rem); }
+    .granite-release .hero-title { grid-area: title; margin: 0; font-size: clamp(1.75rem, 7vw, 3.125rem); }
+    .granite-release-intro { grid-area: intro; margin: 0; font-size: clamp(1rem, 4.8vw, 1.375rem); }
     .granite-release .granite-preview { grid-area: preview; }
     .granite-release .hero-subtitle { grid-area: subtitle; margin: 0; }
     .granite-release .hero-subtitle--muted { grid-area: detail; }

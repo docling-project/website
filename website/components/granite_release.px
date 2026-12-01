@@ -54,10 +54,14 @@ def GraniteRelease(children) -> JSX:
         <section class="hero granite-release" aria-labelledby="granite-title">
             <div class="container hero-inner">
                 <div class="hero-text">
-                    <p class="hero-eyebrow">New release · From the Docling team at IBM</p>
+                    <p class="hero-eyebrow">New release · From the Docling team</p>
                     <h1 class="hero-title" id="granite-title">
-                        Meet Granite <span class="hero-accent">Docling V2.</span>
+                        <span class="granite-title-line">Your documents</span>{" "}
+                        <span class="granite-title-line">are more than text.</span>
                     </h1>
+                    <p class="granite-release-intro">
+                        Meet <span class="hero-accent">Granite Docling V2.</span>
+                    </p>
                     <p class="hero-subtitle">{RELEASE_DESCRIPTION}</p>
                     <p class="hero-subtitle hero-subtitle--muted">
                         <a href={MODEL_2B_URL} target="_blank" rel="noopener noreferrer">2B for accuracy.</a>{" "}
@@ -70,7 +74,7 @@ def GraniteRelease(children) -> JSX:
                     </div>
                     <div class="granite-release-links">
                         <a href={REPORT_URL} target="_blank" rel="noopener noreferrer">Read the technical report</a>
-                        <span>Apache 2.0 · Open weights</span>
+                        <span>Open weights</span>
                     </div>
                     <div class="granite-release-install">
                         <a href="#quickstart">Get started with Docling</a>

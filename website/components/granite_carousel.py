@@ -188,7 +188,7 @@ def _panel_doclang() -> str:
         _head(2, "Meet DocLang.")
         + '<p class="gc-lede">One open markup for the whole page. '
         '<strong class="gc-model">Granite Docling V2</strong> writes it; '
-        "Docling reads it straight into a DoclingDocument.</p>"
+        "Docling understands it natively.</p>"
         + '<div class="gc-dl-row">'
         + f'<div class="gc-sketch">{sketch}{regions}</div>'
         + f'<div class="gc-code gc-code--doclang"><div class="gc-code-head">DocLang</div><pre>{code}</pre></div>'
@@ -247,13 +247,13 @@ def _panel_table() -> str:
     return (
         _head(4, "Tables keep their merged cells")
         + f'<div class="gc-stack">{frame}'
-        + '<p class="gc-arrow gc-in" style="--d:0.5s">↓ Written as OTSL, rebuilt in Docling</p>'
+        + '<p class="gc-arrow gc-in" style="--d:0.5s">↓ Written as DocLang, rebuilt in Docling</p>'
         + table
         + '<div class="gc-code gc-in" style="--d:1.1s"><div class="gc-code-head">doc.export_to_html()</div>'
         '<pre><span class="gc-line"><span class="t-c">&lt;tr&gt;</span>&lt;th <span class="t-k">rowspan</span>=<span class="t-s">"2"</span>&gt;No&lt;/th&gt;</span>'
         '<span class="gc-line">    &lt;th <span class="t-k">rowspan</span>=<span class="t-s">"2"</span>&gt;Jenis barang&lt;/th&gt;</span>'
         '<span class="gc-line">    &lt;th <span class="t-k">colspan</span>=<span class="t-s">"3"</span>&gt;Harga Barang …&lt;/th&gt;<span class="t-c">&lt;/tr&gt;</span></span></pre></div>'
-        + '<p class="gc-note gc-in" style="--d:1.4s"><strong>OTSL</strong>, the DocLang table format, '
+        + '<p class="gc-note gc-in" style="--d:1.4s"><strong>DocLang</strong> '
         "describes every merged cell compactly, so the spans survive into HTML, Markdown or a DataFrame.</p></div>"
     )
 

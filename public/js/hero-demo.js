@@ -14,6 +14,8 @@ const STAGE_MS = 2200;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function createSequence(root) {
+  // A carousel can set its own pace with data-stage-ms (richer panels need longer).
+  const stageMs = Number(root.dataset.stageMs) || STAGE_MS;
   const layers = Array.from(root.querySelectorAll(".hero-layer"));
   const dots = Array.from(root.querySelectorAll(".stage-dot"));
   const pauseButton = root.querySelector("[data-hero-pause]");
@@ -49,10 +51,31 @@ function createSequence(root) {
     schedule();
   }
 
+  // The active dot doubles as a progress bar (styled where a carousel opts in
+  // with a ::after fill): it fills over the stage while playing and stays
+  // full while paused.
+  function showProgress(running) {
+    dots.forEach((dot) => {
+      dot.style.setProperty("--t", "0s");
+      dot.style.setProperty("--p", "0");
+    });
+    const dot = dots[index];
+    if (!dot) return;
+    if (!running) {
+      dot.style.setProperty("--p", "1");
+      return;
+    }
+    void dot.offsetWidth; // restart the fill from empty
+    dot.style.setProperty("--t", `${stageMs}ms`);
+    dot.style.setProperty("--p", "1");
+  }
+
   function schedule() {
     stop();
-    if (!visible || paused) return;
-    timer = setTimeout(tick, STAGE_MS);
+    const running = visible && !paused;
+    showProgress(running);
+    if (!running) return;
+    timer = setTimeout(tick, stageMs);
   }
 
   function setPaused(next) {
@@ -68,7 +91,8 @@ function createSequence(root) {
   }
 
   function settleFinal() {
-    index = layers.length - 1;
+    // data-settle="first" keeps a carousel on its opening panel instead.
+    index = root.dataset.settle === "first" ? 0 : layers.length - 1;
     setPaused(true);
   }
 

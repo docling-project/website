@@ -3,17 +3,17 @@
 from pyjsx import jsx, JSX
 
 from website.data.granite import (
-    MODEL_2B_URL,
-    MODEL_500M_URL,
     PLAYGROUND_URL,
-    RELEASE_DESCRIPTION,
+    CALLOUT_BODY,
     REPORT_URL,
 )
-from website.data.product import INSTALL_COMMAND
+from website.data.product import HERO_EYEBROW, HERO_SUBTITLE, INSTALL_COMMAND
+from .granite_carousel import granite_carousel
+from .icons import arrow_right
 from .ui import InstallCommand
 
 
-def GranitePreview(children) -> JSX:
+def GranitePreview(children, lazy: bool = False) -> JSX:
     return (
         <figure class="granite-preview" data-granite-preview>
             <div class="granite-preview-screen">
@@ -21,14 +21,14 @@ def GranitePreview(children) -> JSX:
                     class="granite-preview-frame"
                     src="/previews/granite-docling-v2/index.html"
                     title="Granite Docling V2 animated feature tour"
-                    loading="eager"
+                    loading={"lazy" if lazy else "eager"}
                     aria-hidden="true"
                     tabindex="-1"
                     data-granite-frame
                 ></iframe>
             </div>
             <figcaption class="granite-preview-caption">
-                <span class="granite-preview-label">See what’s new <span>· 50 sec</span></span>
+                <span class="granite-preview-label">What’s new in Docling <span>· 50 sec</span></span>
                 <div class="granite-preview-controls">
                     <button type="button" data-preview-toggle disabled aria-label="Pause the Granite Docling V2 preview">Pause</button>
                     <button type="button" data-preview-restart disabled aria-label="Replay the Granite Docling V2 preview">Replay</button>
@@ -49,39 +49,68 @@ def GranitePreview(children) -> JSX:
     )
 
 
+def GraniteTourDialog(children) -> JSX:
+    """The full 50-second tour, opened on demand with real playback controls
+    (play/pause, a seekable timeline, enlarge)."""
+    return (
+        <dialog class="granite-dialog" data-granite-dialog aria-label="Granite Docling V2 tour">
+            <button type="button" class="granite-dialog-close" data-granite-close aria-label="Close the tour">✕</button>
+            <GranitePreview lazy={True} />
+        </dialog>
+    )
+
+
+def GraniteCallout(children) -> JSX:
+    """The release, framed as a new capability of Docling."""
+    return (
+        <div class="granite-callout">
+            <h2 class="granite-callout-title">
+                Meet <span class="hero-accent">Granite Docling V2.</span>
+            </h2>
+            <p class="granite-callout-body">{CALLOUT_BODY}</p>
+            <p class="granite-callout-links">
+                <a href={PLAYGROUND_URL} target="_blank" rel="noopener noreferrer">Try the models</a>
+                <a href="/benchmarks/">Benchmarks</a>
+                <a href={REPORT_URL} target="_blank" rel="noopener noreferrer">Technical report</a>
+            </p>
+        </div>
+    )
+
+
+def GranitePill(children) -> JSX:
+    """The launch badge above the hero eyebrow (from proposal A)."""
+    return (
+        <a class="granite-pill" href="#granite-tour">
+            <span class="granite-pill-tag">New</span>
+            <span>Granite Docling V2 — our open VLM, now in Docling</span>
+            <span aria-hidden="true">→</span>
+        </a>
+    )
+
+
 def GraniteRelease(children) -> JSX:
     return (
-        <section class="hero granite-release" aria-labelledby="granite-title">
+        <section class="hero granite-release" aria-labelledby="hero-title">
             <div class="container hero-inner">
                 <div class="hero-text">
-                    <p class="hero-eyebrow">New release · From the Docling team</p>
-                    <h1 class="hero-title" id="granite-title">
+                    <GranitePill />
+                    <p class="hero-eyebrow">{HERO_EYEBROW}</p>
+                    <h1 class="hero-title" id="hero-title">
                         <span class="granite-title-line">Your documents</span>{" "}
-                        <span class="granite-title-line">are more than text.</span>
+                        <span class="granite-title-line">are <span class="hero-accent">more than text.</span></span>
                     </h1>
-                    <p class="granite-release-intro">
-                        Meet <span class="hero-accent">Granite Docling V2.</span>
-                    </p>
-                    <p class="hero-subtitle">{RELEASE_DESCRIPTION}</p>
-                    <p class="hero-subtitle hero-subtitle--muted">
-                        <a href={MODEL_2B_URL} target="_blank" rel="noopener noreferrer">2B for accuracy.</a>{" "}
-                        <a href={MODEL_500M_URL} target="_blank" rel="noopener noreferrer">500M for speed.</a>{" "}
-                        Run locally with Docling, Transformers, vLLM or MLX.
-                    </p>
-                    <div class="btn-row hero-actions">
-                        <a class="btn btn--primary" href={PLAYGROUND_URL} target="_blank" rel="noopener noreferrer">Try the models</a>
-                        <a class="btn btn--secondary" href="/benchmarks/">Explore benchmarks</a>
-                    </div>
-                    <div class="granite-release-links">
-                        <a href={REPORT_URL} target="_blank" rel="noopener noreferrer">Read the technical report</a>
-                        <span>Open weights</span>
-                    </div>
-                    <div class="granite-release-install">
-                        <a href="#quickstart">Get started with Docling</a>
+                    <p class="hero-subtitle">{HERO_SUBTITLE}</p>
+                    <div class="hero-install">
                         <InstallCommand command={INSTALL_COMMAND} />
                     </div>
+                    <div class="btn-row hero-actions">
+                        <a class="btn btn--primary" href="#quickstart">Run Docling locally {arrow_right()}</a>
+                        <a class="btn btn--secondary" href="#proof">See real output</a>
+                    </div>
+                    <GraniteCallout />
                 </div>
-                <GranitePreview />
+                {granite_carousel("/previews/granite-docling-v2/index.html")}
+                <GraniteTourDialog />
             </div>
         </section>
     )

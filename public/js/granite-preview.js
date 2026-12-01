@@ -1,5 +1,22 @@
 /** Playback controls for the same-origin Granite Docling V2 feature tour. */
 export function setupGranitePreview(root = document) {
+  // The full tour opens in a dialog from the hero carousel; without JS the
+  // link still opens the tour page itself.
+  root.querySelectorAll("[data-granite-dialog]").forEach((dialog) => {
+    root.querySelectorAll("[data-granite-open]").forEach((opener) => {
+      opener.addEventListener("click", (event) => {
+        event.preventDefault();
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector("[data-granite-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    // docling.ai/#tour opens the tour directly, for sharing.
+    if (location.hash === "#tour") dialog.showModal();
+  });
+
   root.querySelectorAll("[data-granite-preview]").forEach((preview) => {
     const frame = preview.querySelector("[data-granite-frame]");
     const toggle = preview.querySelector("[data-preview-toggle]");

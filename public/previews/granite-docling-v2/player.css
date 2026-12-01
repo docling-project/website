@@ -44,6 +44,32 @@ body { display: flex; flex-direction: column; color-scheme: light; }
   cursor: pointer;
 }
 body[data-embedded="true"] .standalone-controls { display: none; }
+/* Click-and-drag hit area over the artboard's progress line. */
+.teaser-scrub {
+  position: absolute;
+  height: 28px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.teaser-scrub-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ff8a00;
+  box-shadow: 0 1px 3px #0000004d;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .15s ease;
+  pointer-events: none;
+}
+.teaser-scrub:hover .teaser-scrub-thumb,
+.teaser-scrub:focus-visible .teaser-scrub-thumb,
+.teaser-scrub[data-dragging="true"] .teaser-scrub-thumb { transform: translate(-50%, -50%) scale(1); }
+.teaser-scrub:focus-visible { outline: 2px solid #ba4e00; outline-offset: 2px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) {
   html:not([data-enhanced]) .sc { animation: none; opacity: 0; }
   html:not([data-enhanced]) .sc.s1,

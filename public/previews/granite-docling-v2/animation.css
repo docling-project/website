@@ -1,0 +1,57 @@
+
+body{margin:0;background:#f4f4f4}
+a{color:#ba4e00}a:hover{color:#8a3800}
+/* One 50 s timeline. Scenes cross-fade; their children rise or pop in at their own delay and stay for 10 s. */
+.sc,.sub{position:absolute;inset:0;opacity:0;animation-duration:50s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.lab{position:absolute;right:0;top:8px;opacity:0;white-space:nowrap;font:500 15px/18px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#6f6f6f;animation-duration:50s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.s1{animation-name:s1}.s2{animation-name:s2}.s3{animation-name:s3}.s4{animation-name:s4}.s5{animation-name:s5}.s6{animation-name:s6}.s7{animation-name:s7}.s8{animation-name:s8}.s9{animation-name:s9}.s10{animation-name:s10}
+.p1{animation-name:p1}.p2{animation-name:p2}.p3{animation-name:p3}.p4{animation-name:p4}
+/* Scene windows in seconds: title 0-3, DocLang 3-11.5, prompts 11.5-18.5, pictures 18.5-27, lists 27-31, tables 31-35, reading order 35-38.5, router 38.5-42.5, results 42.5-48, end card 48-50 (1 % = 0.5 s). */
+@keyframes s1{0%,5.3%{opacity:1}6%,100%{opacity:0}}
+@keyframes s2{0%,6%{opacity:0}6.7%,22.3%{opacity:1}23%,100%{opacity:0}}
+@keyframes s3{0%,23%{opacity:0}23.7%,36.3%{opacity:1}37%,100%{opacity:0}}
+@keyframes s4{0%,37%{opacity:0}37.7%,53.3%{opacity:1}54%,100%{opacity:0}}
+@keyframes s5{0%,54%{opacity:0}54.7%,61.3%{opacity:1}62%,100%{opacity:0}}
+@keyframes s6{0%,62%{opacity:0}62.7%,69.3%{opacity:1}70%,100%{opacity:0}}
+@keyframes s7{0%,70%{opacity:0}70.7%,76.3%{opacity:1}77%,100%{opacity:0}}
+@keyframes s8{0%,77%{opacity:0}77.7%,84.3%{opacity:1}85%,100%{opacity:0}}
+@keyframes s9{0%,85%{opacity:0}85.7%,95.3%{opacity:1}96%,100%{opacity:0}}
+@keyframes s10{0%,96%{opacity:0}96.6%,100%{opacity:1}}
+@keyframes p1{0%,23%{opacity:0}23.4%,26.1%{opacity:1}26.5%,100%{opacity:0}}
+@keyframes p2{0%,26.5%{opacity:0}26.9%,29.6%{opacity:1}30%,100%{opacity:0}}
+@keyframes p3{0%,30%{opacity:0}30.4%,33.1%{opacity:1}33.5%,100%{opacity:0}}
+@keyframes p4{0%,33.5%{opacity:0}33.9%,99%{opacity:1}100%{opacity:0}}
+.rise{opacity:0;animation:rise 50s infinite both}
+@keyframes rise{0%{opacity:0;transform:translateY(20px);animation-timing-function:cubic-bezier(.16,1,.3,1)}1.6%,20%{opacity:1;transform:none}20.7%,100%{opacity:0;transform:none}}
+.pop{opacity:0;animation:pop 50s infinite both}
+@keyframes pop{0%{opacity:0;transform:scale(.92);animation-timing-function:cubic-bezier(.2,.9,.3,1.3)}.8%,20%{opacity:1;transform:none}20.7%,100%{opacity:0;transform:none}}
+.fade{opacity:0;animation:fade 50s infinite both}
+@keyframes fade{0%{opacity:0}1%,20%{opacity:1}20.7%,100%{opacity:0}}
+.hero{opacity:0;will-change:transform,opacity;animation:hero 50s infinite both}
+@keyframes hero{0%{opacity:0;transform:translateY(30px) scale(.95);animation-timing-function:cubic-bezier(.16,1,.3,1)}2.4%{opacity:1;transform:translateY(0) scale(1);animation-timing-function:linear}6%{opacity:1;transform:translateY(0) scale(1.03)}6.1%,100%{opacity:0;transform:translateY(0) scale(1.03)}}
+.draw{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 50s infinite both}
+@keyframes draw{0%,70.8%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.4,0,.2,1)}75.4%,100%{stroke-dashoffset:0}}
+/* The 18.5 on the results slide: it flies in from the left edge of its card over 0.6 s, leaning forward, with afterimages and speed lines trailing behind it, then overshoots, rocks back and settles. A gust of lines blows past it and dust puffs off its heels. */
+.zoom{opacity:0;will-change:transform,opacity,filter;animation:zoom 50s infinite both}
+@keyframes zoom{0%{opacity:0;transform:translateX(-430px) skewX(-20deg);filter:blur(3px);text-shadow:-60px 0 0 rgba(186,78,0,.34),-130px 0 0 rgba(186,78,0,.2),-210px 0 0 rgba(186,78,0,.1);animation-timing-function:cubic-bezier(.2,.55,.25,1)}.1%{opacity:1}1.2%{opacity:1;transform:translateX(46px) skewX(-14deg);filter:blur(.6px);text-shadow:-30px 0 0 rgba(186,78,0,.28),-64px 0 0 rgba(186,78,0,.15),-100px 0 0 rgba(186,78,0,.07);animation-timing-function:cubic-bezier(.3,0,.3,1)}1.7%{transform:translateX(-10px) skewX(8deg);filter:blur(0);text-shadow:0 0 0 rgba(186,78,0,0),0 0 0 rgba(186,78,0,0),0 0 0 rgba(186,78,0,0);animation-timing-function:ease-out}2.2%,20%{opacity:1;transform:translateX(0) skewX(0);filter:blur(0);text-shadow:0 0 0 rgba(186,78,0,0),0 0 0 rgba(186,78,0,0),0 0 0 rgba(186,78,0,0)}20.7%,100%{opacity:0;transform:translateX(0) skewX(0);filter:blur(0);text-shadow:0 0 0 rgba(186,78,0,0),0 0 0 rgba(186,78,0,0),0 0 0 rgba(186,78,0,0)}}
+.trail{position:absolute;right:100%;margin-right:16px;height:8px;border-radius:4px;background:currentColor;opacity:0;transform-origin:100% 50%;animation:trail 50s infinite both}
+@keyframes trail{0%{opacity:.6;transform:scaleX(1.25)}1.2%{opacity:.45;transform:scaleX(1);animation-timing-function:ease-in}1.9%,100%{opacity:0;transform:scaleX(.05)}}
+.gust{position:absolute;height:6px;border-radius:3px;opacity:0;animation:gust 50s infinite both}
+@keyframes gust{0%{opacity:0;transform:translateX(-470px) scaleX(.6);animation-timing-function:cubic-bezier(.25,.5,.3,1)}.2%{opacity:.8}1.6%{opacity:.5;transform:translateX(330px) scaleX(1.2);animation-timing-function:ease-out}2.6%,100%{opacity:0;transform:translateX(660px) scaleX(.6)}}
+.puff{position:absolute;border-radius:50%;background:#c6c6c6;opacity:0;animation:puff 50s infinite both}
+@keyframes puff{0%,.7%{opacity:0;transform:scale(.3)}1%{opacity:.7;transform:scale(.8);animation-timing-function:ease-out}2.2%,100%{opacity:0;transform:translate(-26px,-14px) scale(1.9)}}
+.bar{transform-origin:0 50%;animation:bar 50s linear infinite}
+@keyframes bar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+/* Shared pieces */
+.bx{position:absolute;box-sizing:border-box;border:2px solid;border-radius:3px}
+.tab{position:absolute;left:-2px;top:-21px;height:19px;padding:0 7px;border-radius:4px 4px 0 0;color:#ffffff;font:500 12px/19px 'IBM Plex Mono',monospace;white-space:nowrap}
+.ln{height:6px;background:#c6c6c6;border-radius:3px}
+.lc{display:inline-block;background:#e8e8e8;color:#525252;border-radius:5px;padding:0 6px;margin-right:5px;font-size:14px;line-height:22px}
+.n{display:inline-block;background:#e8e8e8;color:#525252;border-radius:5px;padding:0 6px;margin-left:5px;font-size:13px;line-height:21px}
+.mk{background:#ffdfbf;color:#8a3800;border-radius:4px;padding:1px 4px}
+.uk{background:#d0e6f7;color:#00539a;border-radius:4px;padding:1px 4px}
+.chip{display:inline-block;box-sizing:border-box;height:52px;font:500 24px/48px 'IBM Plex Mono',monospace;padding:0 16px;border-radius:999px;border:2px dashed #c6c6c6;color:#8d8d8d;background:#ffffff}
+.dl{display:inline-block;font:500 17px/26px 'IBM Plex Mono','Noto Sans JP',monospace;padding:5px 12px;border-radius:8px;border:1.5px solid;white-space:nowrap}
+.cell{border:1px solid #c6c6c6;padding:0 14px;display:flex;align-items:center}
+.bd{position:absolute;width:24px;height:24px;border-radius:50%;background:#161616;color:#ffffff;display:flex;align-items:center;justify-content:center;font:600 12px/1 'IBM Plex Mono',monospace}
+.card{background:#ffffff;border:1px solid #e0e0e0;border-radius:18px}

@@ -1,0 +1,83 @@
+"""The homepage release feature and locally hosted animated model tour."""
+
+from pyjsx import jsx, JSX
+
+from website.data.granite import (
+    MODEL_2B_URL,
+    MODEL_500M_URL,
+    PLAYGROUND_URL,
+    RELEASE_DESCRIPTION,
+    REPORT_URL,
+)
+from website.data.product import INSTALL_COMMAND
+from .ui import InstallCommand
+
+
+def GranitePreview(children) -> JSX:
+    return (
+        <figure class="granite-preview" data-granite-preview>
+            <div class="granite-preview-screen">
+                <iframe
+                    class="granite-preview-frame"
+                    src="/previews/granite-docling-v2/index.html"
+                    title="Granite Docling V2 animated feature tour"
+                    loading="eager"
+                    aria-hidden="true"
+                    tabindex="-1"
+                    data-granite-frame
+                ></iframe>
+            </div>
+            <figcaption class="granite-preview-caption">
+                <span class="granite-preview-label">See what’s new <span>· 50 sec</span></span>
+                <div class="granite-preview-controls">
+                    <button type="button" data-preview-toggle disabled aria-label="Pause the Granite Docling V2 preview">Pause</button>
+                    <button type="button" data-preview-restart disabled aria-label="Replay the Granite Docling V2 preview">Replay</button>
+                    <button type="button" data-preview-expand hidden aria-label="Enlarge the Granite Docling V2 preview">Enlarge</button>
+                </div>
+            </figcaption>
+            <div class="granite-preview-timeline">
+                <input type="range" min="0" max="50" step="0.1" value="0" aria-label="Preview position in seconds" data-preview-seek disabled />
+                <output data-preview-time aria-hidden="true">0:00 / 0:50</output>
+            </div>
+            <p class="visually-hidden">
+                The animated tour demonstrates DocLang output, selective extraction
+                prompts, picture understanding, nested lists, merged table cells,
+                reading order, adaptive resolution, and multilingual recognition.
+            </p>
+            <noscript><a href="/previews/granite-docling-v2/index.html">Open the feature preview</a></noscript>
+        </figure>
+    )
+
+
+def GraniteRelease(children) -> JSX:
+    return (
+        <section class="hero granite-release" aria-labelledby="granite-title">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">New release · From the Docling team at IBM</p>
+                    <h1 class="hero-title" id="granite-title">
+                        Meet Granite <span class="hero-accent">Docling V2.</span>
+                    </h1>
+                    <p class="hero-subtitle">{RELEASE_DESCRIPTION}</p>
+                    <p class="hero-subtitle hero-subtitle--muted">
+                        <a href={MODEL_2B_URL} target="_blank" rel="noopener noreferrer">2B for accuracy.</a>{" "}
+                        <a href={MODEL_500M_URL} target="_blank" rel="noopener noreferrer">500M for speed.</a>{" "}
+                        Run locally with Docling, Transformers, vLLM or MLX.
+                    </p>
+                    <div class="btn-row hero-actions">
+                        <a class="btn btn--primary" href={PLAYGROUND_URL} target="_blank" rel="noopener noreferrer">Try the models</a>
+                        <a class="btn btn--secondary" href="/benchmarks/">Explore benchmarks</a>
+                    </div>
+                    <div class="granite-release-links">
+                        <a href={REPORT_URL} target="_blank" rel="noopener noreferrer">Read the technical report</a>
+                        <span>Apache 2.0 · Open weights</span>
+                    </div>
+                    <div class="granite-release-install">
+                        <a href="#quickstart">Get started with Docling</a>
+                        <InstallCommand command={INSTALL_COMMAND} />
+                    </div>
+                </div>
+                <GranitePreview />
+            </div>
+        </section>
+    )

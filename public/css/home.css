@@ -1,4 +1,202 @@
 @layer pages {
+  /* Granite Docling V2 launch: the model tour is visible on first arrival. */
+  .hero.granite-release {
+    padding: 3rem 0;
+  }
+
+  .granite-release .hero-inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem;
+  }
+
+  .granite-release .hero-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    text-transform: none;
+    margin-bottom: 1.25rem;
+  }
+
+  .granite-release .hero-title {
+    max-width: none;
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  }
+
+  .granite-release .hero-accent {
+    display: block;
+  }
+
+  .granite-release .hero-subtitle--muted a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--border-accent);
+    text-underline-offset: 4px;
+  }
+
+  .granite-release .hero-actions {
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .granite-release-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .granite-release-links a,
+  .granite-release-install > a {
+    text-decoration: underline;
+    text-decoration-color: var(--border-accent);
+    text-underline-offset: 4px;
+  }
+
+  .granite-release a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .granite-release-install {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .granite-preview {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .granite-preview-screen {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    background: #f4f4f4;
+    box-shadow: var(--shadow-md);
+  }
+
+  .granite-preview-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .granite-preview-caption,
+  .granite-preview-controls,
+  .granite-preview-timeline {
+    display: flex;
+    align-items: center;
+  }
+
+  .granite-preview-caption {
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .granite-preview-label {
+    font-weight: 500;
+  }
+
+  .granite-preview-label > span {
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+
+  .granite-preview-controls {
+    gap: 0.25rem;
+  }
+
+  .granite-preview-controls button {
+    min-height: 44px;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .granite-preview-controls button:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .granite-preview-controls button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .granite-preview-controls [hidden] {
+    display: none;
+  }
+
+  .granite-preview-timeline {
+    gap: 0.75rem;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .granite-preview-timeline input {
+    flex: 1;
+    min-width: 0;
+    min-height: 28px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .granite-preview:fullscreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: var(--bg-primary);
+  }
+
+  .granite-preview:fullscreen > .granite-preview-screen,
+  .granite-preview:fullscreen > .granite-preview-caption,
+  .granite-preview:fullscreen > .granite-preview-timeline {
+    width: min(100%, calc(100dvh - 130px));
+  }
+
+  @media (max-width: 900px) {
+    .hero.granite-release {
+      padding: 1.75rem 0 2.5rem;
+    }
+
+    .granite-release .hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "eyebrow" "title" "preview" "subtitle" "detail" "actions" "links" "install";
+      gap: 1.25rem;
+      max-width: 660px;
+    }
+
+    .granite-release .hero-text { display: contents; }
+    .granite-release .hero-eyebrow { grid-area: eyebrow; margin: 0; }
+    .granite-release .hero-title { grid-area: title; margin: 0; font-size: clamp(2.5rem, 7vw, 3.75rem); }
+    .granite-release .granite-preview { grid-area: preview; }
+    .granite-release .hero-subtitle { grid-area: subtitle; margin: 0; }
+    .granite-release .hero-subtitle--muted { grid-area: detail; }
+    .granite-release .hero-actions { grid-area: actions; margin: 0; }
+    .granite-release .granite-release-links { grid-area: links; }
+    .granite-release .granite-release-install { grid-area: install; margin-top: 0.25rem; }
+  }
+
+  @media (max-width: 400px) {
+    .granite-preview-caption { flex-wrap: wrap; }
+  }
+
   /* =========================================================================
      Document annotations
 

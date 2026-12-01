@@ -11,7 +11,7 @@ from website.components.capability_grid import CapabilityGrid  # type: ignore
 from website.components.deployment_continuum import DeploymentContinuum  # type: ignore
 from website.components.document_demo import DocumentDemo  # type: ignore
 from website.components.ecosystem import Ecosystem  # type: ignore
-from website.components.hero import Hero  # type: ignore
+from website.components.granite_release import GraniteRelease  # type: ignore
 from website.components.matrix import Matrix  # type: ignore
 from website.components.portability import Portability  # type: ignore
 from website.components.quickstart import Quickstart  # type: ignore
@@ -29,7 +29,7 @@ def HomePage() -> JSX:
             active="/"
             banner={<AnnouncementBanner />}
         >
-            <Hero />
+            <GraniteRelease />
             <Quickstart />
             <DocumentDemo />
             <Portability />
